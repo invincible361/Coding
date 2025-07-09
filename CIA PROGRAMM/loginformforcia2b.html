@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="firstpage.css">
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="getelementvalues.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>form</title>
+</head>
+<body>
+    <div class="form">
+        <form >
+            <table>
+                <tr>
+                    <td>
+                        <h1 align="center">WELCOME TO INTERNATIONAL SEMINAR</h1>
+                    </td>
+                </tr> 
+                <tr>
+                    <td>
+                        <label for="name" >NAME</label>  <input type="text" id="name" placeholder="name" >  
+                    </td>
+                    <td>
+                        
+                    </td>
+                    <td>
+                        <label for="lastname" >SURNAME</label><br>
+                    </td>
+                    <td>
+                        <input id="lastname" placeholder="surname" type="text">
+                       
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label for="emailid" type="text">Email-ID</label> <input id="emailid" type="text" placeholder="Enter your Email-ID">
+                    </td>
+                </tr>
+               
+                <tr>
+                    <td>
+                        <label for="dob" >Date-Of-Birth</label> <input type="date" id="dob" >
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <label for="gender">Gender</label>
+                        <select id="gender">GENDER
+                            <option value="male" id="male">
+                                MALE
+                            </option>
+                            <option value="female" id="female">
+                                FEMALE
+                            </option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <label for="country">Country</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <input type="text" id="country">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <label for="address">
+                            Address
+                        </label>
+                        <input type="text" id="address">
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <label for="streetaddress">Street Address</label>
+                    </td>
+
+                </tr>
+                <tr>
+                    <td>
+                        <input type="text" id="streetaddress">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <label for="streetaddress2">Street Address Line 2</label>
+                    </td>
+
+                </tr>
+                <tr>
+                    <td>
+                        <input type="text" id="streetaddress2">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label for="city">City</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <input type="text" id="city">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <label for="zipcode">Zipcode</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <input type="number" id="zipcode">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <a href="hotelaccomodation.html" onclick="values()"><img src="next.png" height="60px" alt="step2"></a><BR>
+                            
+                    </td>
+                </tr>
+                
+            </table>   
+        </form>
+  
+    </div>
+
+
+
+
+
+
+    <!-- /*adding script */ -->
+    <script>
+       
+        function values(){
+        
+        let firstname = document.getElementById("name").value;
+        let lastname = document.getElementById("lastname").value;
+        let dob=document.getElementById("dob").value;
+        let country = document.getElementById("country").value;
+        let address = document.getElementById("address").value;
+        let street = document.getElementById("streetaddress").value;
+        let gender = document.getElementById("gender").value;
+        let city = document.getElementById("city").value;
+        let zipcode = document.getElementById("zipcode").value;
+        if(firstname==""){
+            alert("you have not entered firstname");
+        }
+        if(lastname==""){
+            alert("you have not entered last name");
+        }
+        if(dob==""){
+            alert("you have not entered date of birth");
+        }
+        if(country==""){
+            alert("you have not entered country name");
+        }
+        if(address==""){
+            alert("you have not entered Address");
+        }
+        if(city==""){
+            alert("you have not entered City ");
+        }
+        let name = localStorage.setItem("name",firstname+lastname);
+        let date = localStorage.setItem("date",dob);
+        let origin = localStorage.setItem("country",country);
+        let Address = localStorage.setItem("address",address+zipcode);
+        let City = localStorage.setItem("city",city);
+        }
+    </script>
+    
+</body>
+</html>

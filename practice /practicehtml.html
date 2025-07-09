@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .flexbox{
+        position: relative;
+        animation-name: tryme;
+        animation-duration: 5s;
+        animation-timing-function: ease-in-out;
+        animation-iteration-count: infinite;
+        animation-timing-function:ease-in-out;
+        animation-direction: alternate-reverse;
+        background-color: black;
+        animation-fill-mode: both;
+        width: 30px;
+        height: 40px;
+    }
+    @keyframes tryme {
+            from{
+                left: 0;
+                top: 0;
+
+            }
+            to{
+                /* right: 100%; */
+                bottom:100px;
+            }
+            
+        }
+    </style>
+</head>
+<body>
+    <div class="flexbox" style="display: flex; flex-direction: row; background-color: blue;">
+        <div style="flex-grow: 20;">sdcfv</div> 
+    <div>dfv</div>
+
+    </div>
+    <p>
+        <button type="button " class="btn btn-outline-info"onclick="showPosition()">try me</button>
+
+    </p>
+    <p id="demo" style="color: black;"> </p>
+    <p>
+        <!-- <video src="practice /Screen Recording 2024-01-18 at 11.48.57 PM.mov" autoplay="autoplay" controls ></video> -->
+    </p>
+    <!-- <iframe src="https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d7777.344127669071!2d77.6104690428392!3d12.928786327896454!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus!4v1708611470847!5m2!1sen!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe> -->
+    
+</body>
+<script>
+    let x = document.getElementById("demo");
+
+    function getLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(showPosition);
+        } else {
+            x.innerHTML = "Geolocation is not supported by this browser.";
+        }
+    }
+
+    function showPosition(position) {
+        x.innerHTML = "Latitude: " + position.coords.latitude +"<br>Longitude: " + position.coords.longitude;
+    }
+</script>
+</html>

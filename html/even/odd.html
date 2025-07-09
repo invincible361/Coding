@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>even</title>
+</head>
+
+<body>
+    <h1>hi this is even no</h1>
+    <script>
+        a=prompt("enter how long you want pattern off (row)");
+        a=Number.parseint(a)
+        let row=0;
+        let column;
+        while( row <=a)
+            {
+                column=0;
+                while(column<=row)
+                {
+                    document.write("*");
+                    column++;
+                    
+                }
+            row++;
+            document.write("<br>");
+        }
+        let revrow=a;
+        let revcolumn;
+        while(revrow>=0){// 4>0
+            revcolumn=0;
+            while(revrow >=revcolumn){//4>0  //4>3
+                document.write("*");
+                revcolumn++;//revcolumn 3
+            }
+            revrow--;//revrow 3
+            document.write("<br>");
+
+        }
+        
+        
+    
+        
+            
+            
+        
+       
+        
+        
+    </script>
+
+    
+</body>
+</html>

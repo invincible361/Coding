@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="styles.css">
+    <title>Loan Calculator</title>
+    <meta charset="UTF-8" />
+  </head>
+
+  <body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="#"></a>
+            </div>
+          <p style="margin-left: 20px;"> FinancialFortitude  </p>
+        
+            <ul class="nav-links">
+                
+                <li><a href="#">Home</a></li>
+                <li><a href="LOGIN.html">Accounts</a></li>
+                <li><a href="#loan.html">Loans</a></li>
+                <li><a href="CONTACT US.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+    <h2 align="center">Welcome to financial fortitude Loan calculator </h2>
+    
+<section>
+    <h3 align="center">Enter loan details</h3>
+    <table align="center" ><tr><td>
+    <label for="principle" >Principle :</label></td><td>
+    <input type="number" id="principle" placeholder="ENTER LOAN AMOUNT" /><br><br>
+    </td>
+    </tr>
+    <tr><td>
+    <label for="rate">Rate: </label></td><td>
+    <input type="number" id="rate" placeholder="ENTER INTEREST RATE"/><br><br>
+    </td>
+    </tr>
+    <tr><td>
+    <label for="time">time: </label></td><td>
+    <input type="number" id="time" placeholder="ENTER TIME " /><br><br>
+    </td>
+    </tr>
+    <tr><td>
+    <button type="button" onclick="getInputValue()" align="center">
+            SUBMIT
+    </td>
+    </tr>
+    </button>
+    </table>
+</section>
+
+
+    <h3 ALIGN="CENTER" >interest for your loan is: Rs.<p id="interest"></p> </h3>
+    
+   
+    <script>
+      let a=10
+      console.log(a)
+      function getInputValue() {
+        let inputprinciple = document.getElementById("principle").value;
+        let inputrate = document.getElementById("rate").value;
+        let inputtime = document.getElementById("time").value;
+        let interest = inputprinciple*inputrate*inputtime;
+        document.getElementById("interest").innerHTML = interest;
+      }
+    </script>
+  </body>
+</html>

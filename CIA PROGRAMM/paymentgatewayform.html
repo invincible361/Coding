@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="paymentformcia1b.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Getaway</title>
+</head>
+<body>
+    <h1>Welcome To Payment Gateway</h1>
+    <table>
+        <form onchange="pay()">
+            <tr>
+                <td>
+                    <label for="balance">Your Payment is ₹</label>
+                    <span id="balance">0</span>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="acc">Enter Your Account Number</label>
+                    <input id="acc" type="number">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="mode">Payment Method</label>
+                    <select id="mode">
+                        <option value='creditcard'>Credit card</option>
+                        <option value='debitcard'>Dedit card</option>
+                        <option value='online'>Online</option>
+
+                    </select>
+                </td>
+            </tr>
+        
+            <tr>
+                <td>
+                    <label for="cvv">CVV</label>
+                    <input id="cvv" type="password" onchange="pay()">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="expiry">Expiry</label>
+                    <input id="expiry" type="date">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="finalformci1.html"><img src="pay.png" width="180px"></a>
+                </td>
+            </tr>
+        </form>
+    </table>
+    <script>
+        let cost=localStorage.getItem("cost");
+        balance.innerText=cost;
+        function pay(){
+        let account = document.getElementById("acc").value;
+        let cvv = localStorage.setItem("cvv",document.getElementById("cvv").value);
+        let Account=localStorage.setItem("account",account);
+        }
+        
+            
+            
+    
+        
+
+    </script>
+    
+</body>
+</html>

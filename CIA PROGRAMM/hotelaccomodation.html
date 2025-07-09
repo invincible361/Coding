@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="hotelaccomodation.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Accommodation</title>
+</head>
+<body>
+  <div class="hotel">
+    <div class="hotels">
+      <img src="hotel1.jpeg" width="300" height="300" alt="tree">
+      <div class="content">
+        <div class="text">
+          TAJ HOTEL<br><br>
+          FACILITIES:-<br>
+          WIFI<br>
+          PARKING<br>
+          FOOD AND DRINK<br>
+          LAUNDRY SERVICES<br>
+        </div>
+      </div>
+    </div>
+    <div class="hotels">
+      <img src="hotel2.jpeg" width="300" height="300" alt="tree">
+      <div class="content">
+        <div class="text">
+          HOTEL MAHINDRA<br><br>
+          FACILITIES:-<br>
+          SWIMING POOL<br>
+          SPA<br>
+          KITCHEN<br>
+          FITNESS<br>
+        </div>
+      </div>
+    </div>
+    <div class="hotels">
+      <img src="hotel3.jpeg" width="300" height="300" alt="tree">
+      <div class="content">
+        <div class="text">
+          HOTEL STERLING<br><br>
+          FACILITIES:-<br>
+          WIFI<br>
+          PARKING<br>
+          FOOD AND DRINK<br>
+          LAUNDRY SERVICES<br>
+        </div>
+      </div>
+    </div>
+    <div class="hotels">
+      <img src="hotel4.jpeg" width="300" height="300" alt="tree">
+      <div class="content">
+        <div class="text">
+          HOTEL OBERIO<br><br>
+          FACILITIES:-<br>
+          WIFI<br>
+          PARKING<br>
+          FOOD AND DRINK<br>
+          LAUNDRY SERVICES<br>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr width="100%">
+  <form onsubmit="return false;">
+    <table>
+      <tr>
+        <td>Hotels</td>
+      </tr>
+      <tr>
+        <td>
+          <select id="hotel" onchange="updateCost()">
+            <option value="taj">TAJ HOTEL</option>
+            <option value="oberio">OBERIO HOTELS</option>
+            <option value="mahindra">MAHINDRA & MAHINDRA</option>
+            <option value="sterling">STERLING RESORT</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td>ACCOMMODATION</td>
+      </tr>
+      <tr>
+        <td>
+          <select id="accommodation" onchange="updateCost()">
+            <option value="yes">YES</option>
+            <option value="no">NO</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td><label for="cost">PAYMENT TO BE PAID-::</label>
+             <span id="cost">0</span></td>
+      </tr>
+      <tr>
+        <td>
+
+        </td>
+      </tr>
+      <tr>
+        <td>
+        
+        <a href="paymentgatewayform.html"><img src="next.png" height="100px"></a></td>
+      </tr>
+    </table>
+  </form>
+  <script>
+    function updateCost() {
+      let cost = document.getElementById("cost");
+      let hotel = document.getElementById("hotel").value;
+      let accommodation = document.getElementById("accommodation").value;
+
+      let costValue = 0;
+
+      if (hotel === "taj") {
+        if(accommodation=="yes"){
+            costValue=12000;
+            let payment = localStorage.setItem("cost",12000);
+            let selecthotel = localStorage.setItem("hotel","TAJ HOTEL");
+            let Accommodation = localStorage.setItem("accomodation","yes");
+        }
+        else{
+            costValue=10000;
+            let payment = localStorage.setItem("cost",10000);
+            let selecthotel = localStorage.setItem("hotel","TAJ HOTEL");
+            let Accommodation = localStorage.setItem("accomodation","no");
+
+        }
+      } else if (hotel === "sterling") {
+        if(accommodation=="yes"){
+            costValue=18000;
+            let payment = localStorage.setItem("cost",18000);
+            let selecthotel = localStorage.setItem("hotel","STERLING RESORT");
+            let Accommodation = localStorage.setItem("accomodation","yes");
+        }
+        else
+        {
+            costValue=14000;
+            let payment = localStorage.setItem("cost",14000);
+            let selecthotel = localStorage.setItem("hotel","STERLING RESORT");
+            let Accommodation = localStorage.setItem("accomodation","no");
+
+        }
+      } else if (hotel === "oberio") {
+        if(accommodation=="yes"){
+            costValue=10000;
+            let payment = localStorage.setItem("cost",10000);
+            let selecthotel = localStorage.setItem("hotel","OBERIO HOTEL");
+            let Accommodation = localStorage.setItem("accomodation","yes");
+        }
+        else{
+            costValue=9000;
+            let payment = localStorage.setItem("cost",9000);
+            let selecthotel = localStorage.setItem("hotel","OBERIO HOTEL");
+            let Accommodation = localStorage.setItem("accomodation","no");
+
+        }
+      } else if (hotel === "mahindra") {
+        if(accommodation=="yes"){
+            costValue=19000;
+            let payment = localStorage.setItem("cost",19000);
+            let selecthotel = localStorage.setItem("hotel","MAHINDRA&MAHINDRA GROUP");
+            let Accommodation = localStorage.setItem("accomodation","yes");
+        }
+        else{
+            costValue=10000;
+            let payment = localStorage.setItem("cost",10000);
+            let selecthotel = localStorage.setItem("hotel","MAHINDRA&MAHINDRA GROUP");
+            let Accommodation = localStorage.setItem("accomodation","no");
+
+        }
+      }
+
+      cost.innerText = costValue;
+    }
+    updateCost();
+    
+  </script>
+</body>
+</html>

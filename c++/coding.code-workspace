@@ -1,0 +1,22 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		},
+		{
+			"path": "../../../../../Documents/java"
+		}
+	],
+	"settings": {
+		"files.associations": {
+			"BIGGEST.C": "cpp",
+			"iostream": "cpp",
+			"__bit_reference": "cpp",
+			"ostream": "cpp",
+			"new": "cpp",
+			"bitset": "cpp",
+			"unordered_map": "cpp"
+		},
+		"liveServer.settings.multiRootWorkspaceName": "coding"
+	}
+}

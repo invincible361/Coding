@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="finalform.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipt</title>
+</head>
+<body onload="final()">
+    <table>
+        <tr>
+            <td>
+                <h1>Payment Receipt</h1>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <label for="name">Dear:</label>
+                <span id="name">0</span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                This is confirmation that we have recieved your payment with<br> REFRENCE ID:#123256WQAE
+
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <label for="date">DATE:</label>
+                <span id="date">0</span>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <label for="hotel">HOTEL:</label>
+                <span id="hotel">0</span>
+
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <label for="amount">BOOKING AMOUNT:₹</label>
+                <span id="amount">0</span>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <label for="accommodation">ACCOMODATIONS:</label>
+                <span id="accommodation"></span>
+            </td>
+        </tr>
+
+    </table>
+    <script>
+        function final() {
+            let Name = localStorage.getItem("name");
+            document.getElementById("name").innerText = Name;
+            let Amount = localStorage.getItem("cost");
+            document.getElementById("amount").innerText = Amount;
+            let Accom = localStorage.getItem("accomodation");
+            document.getElementById("accommodation").innerText = Accom;
+            let venue = localStorage.getItem("hotel");
+            document.getElementById("hotel").innerText = venue;
+            let date = localStorage.getItem("date");
+            document.getElementById("date").innerText = date;
+
+            
+            
+        }
+    </script>
+</body>
+</html>

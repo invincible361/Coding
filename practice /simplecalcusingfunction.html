@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="calculator.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculator using java script</title>
+</head>
+<body>
+    
+    <form>
+        <table>
+            <section id="res">
+                <tr>
+                    <td>
+                        <input type="text" name="display">
+                    </td>
+                </tr>
+                <tr>
+
+                    
+                    <td>
+                        <input type="button" value="9"  onclick="display.value +='9'"  >
+                    
+                        <input type="button" value="8"  onclick="display.value +='8'"  >
+                    
+                        <input type="button" value="7"  onclick="display.value +='7'"  >
+
+                        <input type="button" value="*" onclick="display.value +='*'">
+                    </td>
+
+                </tr>
+                <tr>
+                    
+                     <td>
+                         <input type="button"  value="4" onclick="display.value +='4'">
+                         <input type="button"  value="5" onclick="display.value +='5'">
+                         <input type="button"  value="6" onclick="display.value +='6'">
+                         <input type="button"  value="-" onclick="display.value +='-'">
+                    </td>
+                </tr>
+                <tr>
+                    
+                    <td>
+                        <input type="button"  value="1" onclick="display.value +='1'">
+                        <input type="button"  value="2" onclick="display.value +='2'">
+                        <input type="button"  value="3" onclick="display.value +='3'">
+                        <input type="button"  value="+" onclick="display.value +='+'">
+                   </td>
+               </tr>
+                <tr>
+                    <td>
+                        <input type="button" class="equal" value="=" onclick="display.value=eval(display.value)">
+                        
+                        
+
+                    </td>
+                </tr>
+             
+
+            
+        </table>
+        
+        
+    </form>
+    <!-- <script>
+        function calculator()
+        {
+            let first = Number.parseInt(document.getElementById("firstno").value);
+            let second = Number.parseInt(document.getElementById("secno").value);
+            let operator = document.getElementById("operator").value;
+            switch(operator)
+            {
+                case("add"):{
+                    let add;
+                    add=first+second;
+                    document.write(Number.parseInt(add))
+                }
+                case("sub"):{
+                    let sub;
+                    sub=first-second;
+                    document.write(Number.parseInt(sub));
+                }
+                case("mul"):{
+                    let mul;
+                    mul = first * second;
+                    document.write(mul);
+                }
+                case("div"):{
+                    let div;
+                    div = first/second;
+                    document.write(div);
+                }
+
+                
+            }
+
+            
+            
+        }
+        
+
+
+    </script> -->
+</body>
+</html>

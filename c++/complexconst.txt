@@ -1,0 +1,33 @@
+#include<iostream>
+using namespace std;
+class complex
+{
+    private:
+    int a,b;
+    public:
+    complex(){
+        cout<<"the value of complex no is :"<<a<<"+"<<"i"<<b;
+    }
+    complex(int x,int y){
+        cout<<"the value of complex no is :"<<x<<"+"<<"i"<<y;
+    }
+    complex (complex &c)
+    {
+        a=c.a;
+        b=c.b;
+        cout<<"the value of complex no is :"<<a<<"+"<<"i"<<b;
+    }
+    // complex(complex &c){
+        
+};
+int main(){
+    complex b(2,3);
+    cout<<endl;
+    cout<<endl;
+    complex c(b);
+    cout<<endl;
+    
+
+    
+
+}

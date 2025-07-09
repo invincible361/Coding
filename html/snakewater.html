@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+  while(true)
+  {
+  let p=prompt("chose between s ,w,or g")
+  let r=Math.floor(Math.random()*3)
+  match(p,r);
+  }
+
+  function match(p,r)
+  {
+    let arr=["s","w","g"];
+    if(arr[r]==p){
+      alert("no one won the game ");
+    }
+    else if(arr[r]==s && p==g){//done
+      document.write("you won the game as you guessed ${p} whereas computer guessed ${arr[r]}");
+    }
+    else if(arr[r]==g && p==s){//done
+      alert(`you lose the game as you guessed ${p} whereas computer guessed ${arr[r]}`);
+    }
+    else if(arr[r]==w && p==g){
+      alert(`you lose the game as you guessed ${p} whereas computer guessed ${arr[r]}`);
+    }
+    else if(arr[r]==g && p==w){
+      alert(`you won the game as you guessed ${p} whereas computer guessed ${arr[r]}`);
+    }
+    else if(arr[r]==s && p==w){
+      alert(`you lose the game as you guessed ${p} whereas computer guessed ${arr[r]}`);
+    }
+    else if(arr[r]==w && p==s){
+      alert(`you won the game as you guessed ${p} whereas computer guessed ${arr[r]}`);
+    }
+    }
+  </script>
+  
+</body>
+</html>

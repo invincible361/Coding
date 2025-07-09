@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.grid-container {
+  display: grid;
+  column-gap: 50px;
+  grid-template-columns: auto auto auto;
+  background-color: #2196F3;
+  padding: 10px;
+}
+
+.grid-item {
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.8);
+  padding: 20px;
+  font-size: 30px;
+  text-align: center;
+}
+.flex-container {
+  display: flex;
+  background-color: DodgerBlue;
+}
+
+.flex-container > div {
+  background-color: #f1f1f1;
+  margin: 10px;
+  padding: 20px;
+  font-size: 30px;
+}
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #333;
+}
+
+li {
+  float: left;
+}
+
+li a {
+  display: block;
+  color: white;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+li a:hover{
+  background-color: #111;
+}
+</style>
+<link rel="icon" href="Screenshot 2024-02-19 at 7.26.09 PM.png" type="image/x-icon">
+</head>
+<body>
+
+<ul>
+  <li><a class="active" href="ifelsejs.html">Home</a></li>
+  <li><a href="#news">News</a></li>
+  <li><a href="#contact">Contact</a></li>
+  <li><a href="#about">About</a></li>
+</ul>
+
+<div class="flex-container">
+    <div>1</div>
+    <div>2</div>
+    <div>3</div>  
+</div>
+<div class="grid-container">
+    <div class="grid-item">1</div>
+    <div class="grid-item">2</div>
+    <div class="grid-item">3</div>  
+    <div class="grid-item">4</div>
+    <div class="grid-item">5</div>
+    <div class="grid-item">6</div>  
+    <div class="grid-item">7</div>
+    <div class="grid-item">8</div>
+    <div class="grid-item">9</div>  
+  </div>
+<p id="pid">
+    <button type="button" onclick="hello()">click me</button>
+ </p>
+
+ <p id="location1">
+    <button type="button" onclick="location1()">locaqtion</button>
+
+ </p>
+
+<script>   
+    function hello(){
+        let xhr=new XMLHttpRequest();
+        let pid=document.getElementById("pid");
+        xhr.open('GET','rohaan.txt',true);
+        xhr.onload=function (){
+            if(this.status===200){
+                console.log("i am working");
+                console.log(this.response);
+                document.getElementById("pid").innerHTML=this.response;
+
+            }
+            else{
+                console.log("something went wrong");
+            }
+
+        }
+        xhr.send();
+    }
+    function location1(){
+            if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition);
+        } else {
+        document.getElementById("location1").innerHTML =
+        "Geolocation is not supported by this browser.";
+        }
+
+        function showPosition(position) {
+        document.getElementById("location1").innerHTML =
+        "Latitude: " + position.coords.latitude +"<br>"+
+        "Longitude: " + position.coords.longitude;
+        }
+    }
+    
+</script>
+</body>
+</html>
+
+

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="financetracker.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance tracker</title>
+</head>
+<body>
+    <div class="nav">
+        <img src="financetracker.png" alt="logo" style="background-color: black;">  
+    </div>
+    <div class="maincalculator">
+        <table>
+            <tr>
+                <td>
+                    <label for="balance">YOUR BALANCE IS ₹</label>
+                </td>
+                <td>
+                    <span id="balance">0</span>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    INCOME
+                </td>
+                <td>
+                    EXPENSE
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label id="income">0</label>
+                </td>
+                <td>
+                    <label id="expense">0</label>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    HISTORY
+                </td>
+            </tr>
+            <tr>
+                <td >NAME  AMOUNT   DATE   IMAGE  TYPE_OF_TRANSC.˳</td>
+            </tr>
+            <tr>
+                <td id="history">
+                </td>
+            </tr>
+            <tr>
+                <section name="newentry" class="newentry">
+                    <table>
+                        <tr>
+                            <td>
+                                ADD NEW ITEM
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <label for="name">ITEM NAME</label> <input type="text" id="name">
+                            </td>
+                            <td>
+                                <label for="amount">AMOUNT</label> <input type="number" id="amount">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <label for="date">DATE</label><input type="date" id="date">
+                            </td>
+                            <td>
+                                <label for="img">IMAGE</label>
+                                <input type="text" id="imagename" placeholder="Enter short name for your image">
+                                <input type="file" id="image" accept=".jpg,.jpeg,.png">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <label for="type">TYPE OF TRANSACTION</label>
+                                <select id="typeof">
+                                    <option value="expense">EXPENSE</option>
+                                    <option value="income">INCOME</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <label for="remark">REMARK</label>
+                                <input type="text" id="remark" placeholder="eg.enter details">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <input type="button" onclick="addnew()" value="SUBMIT">
+                            </td>
+                        </tr>
+                    </table>
+                </section>
+            </tr>
+        </table>
+    </div>
+    <script>
+        let balance = 0;
+        let incomeCount = 0;
+        let expenseCount = 0;
+        
+        function addnew() {
+            let name = document.getElementById("name").value;
+            let amount = parseFloat(document.getElementById("amount").value);
+            let date = document.getElementById("date").value;
+            let image = document.getElementById("image").value;
+            let type = document.getElementById("typeof").value;
+            let imagename=document.getElementById("imagename").value;
+            if (isNaN(amount) || amount <= 0) {
+                alert("Please enter a valid positive amount.");
+                return;
+            }
+            if (!date) {
+                alert("Please select a valid date.");
+                return;
+            }
+
+            
+            if (type === "expense") {
+                expenseCount++;
+                expenseBalance = balance - amount;
+                document.getElementById("expense").innerHTML = expenseCount;
+                balance = expenseBalance;
+            } else if (type === "income") {
+                incomeCount++;
+                incomeBalance = balance + amount;
+                document.getElementById("income").innerHTML = incomeCount;
+                balance = incomeBalance;
+            }
+            
+            document.getElementById("balance").textContent = balance.toFixed(2);
+            
+            let history = document.getElementById("history");
+            let newItem = document.createElement("div");
+            newItem.textContent = `${name}, ${amount}, ${date}, ${imagename}, ${type}`;
+            history.appendChild(newItem);
+        }
+    </script>
+</body>
+</html>

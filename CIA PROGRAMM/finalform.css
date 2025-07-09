@@ -1,0 +1,33 @@
+/* styles.css */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+table {
+    border-collapse: collapse;
+    width: 80%;
+    margin: 20px auto;
+}
+
+h1 {
+    font-size: 24px;
+    text-align: center;
+}
+
+label {
+    font-weight: bold;
+}
+
+td {
+    padding: 10px;
+}
+
+#name, #date, #hotel, #amount {
+    font-weight: bold;
+}
+
+#accommodation {
+    font-style: italic;
+}

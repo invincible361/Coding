@@ -1,0 +1,111 @@
+/* Global Styles */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: rgb(250, 236, 236); /* Light Blue */
+    background-image: image();
+  }
+  
+  .container {
+    width: 80%;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  
+  /* Header Styles */
+  .header {
+    background-color: #ef4e4e; /* Medium Blue */
+    color: #fff;
+    padding: 20px 0;
+    
+  }
+  
+  .logo {
+    margin: 0;
+    font-size: 32px;
+  }
+  
+  .nav-links {
+    list-style-type: none;
+    padding: 0;
+  }
+  
+  .nav-links li {
+    display: inline;
+    margin-right: 20px;
+  }
+  
+  .nav-links li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+  }
+  
+  /* Main Content Styles */
+  .section-title {
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    font-size: 28px; /* Increased font size */
+    font-weight: bold; /* Bold font weight */
+    color: #333; /* Darker color */
+    text-transform: uppercase; /* Convert text to uppercase */
+    letter-spacing: 2px; /* Add letter spacing */
+  }
+  
+  
+  .events-container {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping to create multiple rows */
+    justify-content: space-between;
+  }
+  
+  .event {
+    flex: 0 1 calc(30% - 20px); /* Each container takes up 30% width with a margin of 20px between */
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 40px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease; /* Add smooth transition effect */
+  }
+  
+  .event:hover {
+    transform: translateY(-15px); /* Move container up slightly on hover */
+  }
+  
+  .event img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px 10px 0 0;
+  }
+  
+  .event-description {
+    padding: 20px;
+  }
+  
+  .event-description h3 {
+    margin-top: 0;
+    text-align: center;
+  }
+  
+  .event-description p {
+    color: #674242;
+  }
+  
+  /* Footer Styles */
+  .footer {
+    background-color: #1e90ff; /* Medium Blue */
+    color: #fff;
+    text-align: center;
+    padding: 4px 0; /* Smaller padding */
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    font-size: 14px; /* Smaller font size */
+  }
+  
+  .footer-text {
+    margin: 0;
+  }

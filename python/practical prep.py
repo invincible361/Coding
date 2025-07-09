@@ -1,0 +1,13 @@
+f=open(r'/Users/adityajain/ask.txt','r')
+re=f.read(2)
+print(re)
+titu=f.readline()
+print(titu)
+tina=f.readlines()
+print(tina)
+f.close()
+f2=open(r'/Users/adityajain/ask.txt','w')
+f2.write('i am writing new text')
+li=['hi','hi return']
+f2.writelines(li)
+f2.close()

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="fs1.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub - Home</title>
+    <style>
+        /* ... (Previous styles remain unchanged) ... */
+
+        /* Loading GIF */
+        .loading-gif-container {
+            display: none; /* Initially hide the container */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            z-index: 999; /* Ensure it's above other elements */
+        }
+
+        .loading-gif {
+            width: 200px; /* Adjust the width as needed */
+            height: 200px; /* Adjust the height as needed */
+            margin-top: 20%; /* Adjust the margin to center it vertically */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>EventHub</h1>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Events</a>
+        <a href="#">About Us</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <section>
+        <h2>Featured Events</h2>
+        <div class="loading-gif-container">
+            <img class="loading-gif" src="main-qimg-e2b0fc53b3b484b3b0c982124b4d199c.gif" alt="Loading">
+        </div>
+        <div class="featured-events">
+            <!-- Sample Event Cards - Replace with dynamic content -->
+            <div class="event-card">
+                <h3>Event 1</h3>
+                <p>Date: January 15, 2024</p>
+                <p>Location: Venue A</p>
+                <a href="#">View Details</a>
+            </div>
+            <div class="event-card">
+                <h3>Event 2</h3>
+                <p>Date: February 20, 2024</p>
+                <p>Location: Venue B</p>
+                <a href="#">View Details</a>
+            </div>
+            <div class="event-card">
+                <h3>Event 3</h3>
+                <p>Date: March 25, 2024</p>
+                <p>Location: Venue C</p>
+                <a href="#">View Details</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2024 EventHub. All rights reserved.
+    </footer>
+
+    <script>
+        // Show loading GIF initially
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelector('.loading-gif-container').style.display = 'block';
+            
+            // Simulate content loading after 2 seconds (replace this with your actual loading logic)
+            setTimeout(function () {
+                document.querySelector('.loading-gif-container').style.display = 'none';
+            }, 2000);
+        });
+    </script>
+
+</body>
+</html>

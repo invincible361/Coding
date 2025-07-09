@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contact Us</title>
+  <link rel="icon" href="logo.png" type="image/x-icon">
+
+  <link rel="stylesheet" type="text/css" href="aboutus_css.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" type="text/html" href="success.html">
+  <style>
+    header img {
+      max-width: 50px; /* Adjust the size as needed */
+      height: auto;
+      margin-right: 10px; /* Optional: Add some space to the right of the logo */
+    }
+    .icon {
+      margin-right: 5px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="navbar">      <h2 class="eventmgmt"><a href="homepage.html">SkyEvents <img src="logo.png" alt="Logo"></a></h2>
+
+      <div class="eventmgmt">
+      </a>
+      </div>
+      <ul class="all-links">
+        <li><a href="homepage.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="login.html">Login</a></li>
+
+      </ul>
+    </nav>
+  </header>
+
+  <div class="content">
+    <div class="contact-details">
+      <h2><i><u>Contact Details</u></i></h2>
+      <ul>
+        <li><i class="fas fa-user icon"></i><strong>Name:</strong> Hannah Mariam</li>
+        <li><i class="fas fa-phone icon"></i><strong>Phone:</strong> +91 9353354557</li>
+        <li><i class="fas fa-envelope icon"></i><strong>Email:</strong> mariamhannah4@gmail.com</li>
+        <li><i class="fas fa-map-marker-alt icon"></i><strong>Address:</strong> SG PALYA, Bengaluru, Karnataka</li>
+        <li><i class="far fa-clock icon"></i><strong>Timing:</strong> Mondays to Saturdays<br> (9:00 AM - 10:00 PM)</li>
+      </ul>
+    </div>
+
+    <div class="feedback-form">
+      <h2><u><i>Send Us a Message</u></i></h2>
+      <form action="submit.php" method="POST">
+        <div class="form-group">
+          <label for="name"><i class="fas fa-user icon"></i>Name:</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email"><i class="fas fa-envelope icon"></i>Email:</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone"><i class="fas fa-phone icon"></i>Phone:</label>
+          <input type="tel" id="phone" name="phone" required>
+        </div>
+
+        <div class="form-group">
+          <label for="message"><i class="fas fa-comment icon"></i>Message:</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <input type="submit" value="Submit" class="btn">
+        </div>
+
+        <div class="additional-section">
+          <h3>Explore More on Our Website</h3>
+          <p>Discover exciting events, latest news, and much more!</p>
+        </div>
+      </form>
+    </div>
+  </div>
+<form action="submit.php" method="POST" onsubmit="return redirectToSuccessPage();">
+</form>
+
+
+  <footer>
+    <p>&copy; 2024 Event Management Company. All rights reserved.</p>
+  </footer>
+</body>
+</html>

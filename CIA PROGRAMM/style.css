@@ -1,0 +1,266 @@
+#top{
+    
+    background-color:rgba(250,241,236,255);
+    color:red;
+    position: fixed;  
+    /* padding-right: 45%; */
+    padding-bottom: 60px;
+    align-content: center;
+    text-align: right;
+    /* margin-left: 200px;  */
+    color: orange;
+    margin-top: 20px;
+  
+    
+
+}
+.topp:hover{
+    background-color: black;
+    color:aliceblue ;
+}
+.fixed{
+    position:relative;
+
+}
+a:fixed{margin-left: 100px;
+    margin-right: 100px;
+}
+p{
+    
+    background-color: orange;
+    
+   
+}
+a{
+    color: black;
+    text-transform: capitalize;
+    text-decoration: underline;
+    font-family:Arial, Helvetica, sans-serif ;
+    
+}
+a:hover{
+    padding: 20px;
+}
+.topp{
+    margin-top:10vw;
+    margin-left: 9vw;
+    /* margin-right: 10vw; */
+    padding-top: 1vw;
+    
+    
+}
+.nd{ margin-left: 100px;
+    margin-right: 100px;
+    font-style: oblique;
+
+}
+#login{
+    background-color:yellow;
+    color: red;
+   font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+select{
+    margin-top: 0px;
+    block-size: 100px;
+    padding-right: 200px;
+    margin-left: 20px;
+    
+
+}
+button{
+    block-size: 100px;
+    background-color: orange;
+    padding-right: 200px;
+    margin-bottom:30px;
+    margin-left: 90px;
+
+
+}
+input{
+    margin-left: 20px;
+    block-size: 90px;
+}
+form{
+    color:white;
+    font-size: 30px;
+}
+.secure{
+    font-size: 70px;
+    
+}
+.ship{
+   height:100%;
+   margin-top: 20px;
+   width: 100%;
+   margin-bottom: 10px;
+   overflow-x: scroll;
+   max-width: 100%;
+   max-height:auto;
+   
+}
+label{
+    color: wheat;
+}
+
+.block1{
+    display: inline-block;
+    margin-left:28vw;
+    margin-top: 20px;
+    
+  /* border: 20px solid orange; */
+  border-radius: 20px;    
+  /* background-color:orange;  */
+   padding-left: 20px;  
+   padding-right: 150px; 
+}
+.block2{
+    display: inline-block;
+    margin-top: 80px;
+    /* border-radius: 200px;
+    border:200px orange ; */
+    margin-top: 20px;
+    margin-left:28vw;
+}
+
+
+#submit{
+    margin-top: 20px;
+    margin-left: 20px;
+    text-align: center;
+    display: inline;
+}
+
+input{
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+
+img{
+    align-items: center;
+}
+
+.loginbase{
+    padding-left: 100%;
+    background-color:orange;
+    padding-right: 100%;
+    text-align: center;
+    display: inline;
+}
+
+#newuser{
+    text-align: center;
+    display: inline;
+
+}
+
+
+
+.block3{
+        display: inline-block;
+        /* background-color: orange; */
+        /* padding-right: 180px; */
+        margin-top: 20px;
+        
+        font-size: 27px;
+        /* border-radius: 20px;
+       border: 20px solid orange;  */
+       margin-left:28%; 
+       padding-left: 0px;
+}
+
+.block5{
+    display: inline-block;
+    margin-left:28%;
+    padding-right: 180px;
+    /* background-color: orange; */
+    
+    margin-top: 20px;  
+    /* border-radius: 20px;
+    border: 20px solid orange; */
+}
+
+
+h2{
+    background-color: yellow;
+    color: red;
+}
+h1{font-family: 'Galada', cursive;
+    margin-left: 35vw;
+    margin-top: 50px;
+    margin-bottom: 60px;
+    font-size: 50px;
+    font-weight: 500;
+    
+}
+th{
+    background-color: yellow;
+    color: red;
+}
+img{
+    height: 500px;
+    width: 500px;
+}
+
+#banklogo{
+    height:150px;
+    width:250px;
+    position: fixed;
+}
+
+#banklog{
+    height:400px;
+    width:400px;
+    position:relative ;
+    left: 72vh;
+}
+.endofpage{
+    background-color: lightgrey;
+    padding-bottom: 200px;
+    
+    margin: auto;
+    margin-top: 50px;   
+}
+
+    
+
+#grid1{
+    margin-left: 20%;
+}
+
+div{
+    background-color: lightgray;
+}
+.moreinfoimg{
+    height: 160px;
+    width: 160px;
+    margin-left: 45vw;
+    border-radius: 50px;
+}
+article{
+    font-size: 25px;
+    font-weight: 900;
+}
+li{
+    margin-top: 40px;
+    list-style: none;
+}
+li:hover{
+    
+    background-color:white;
+}
+.overshiptext{
+    position: absolute;
+    top: 200px;
+    left: 43vw;
+    font-size:30px;
+    font-family: 'Galada';
+
+}
+form{
+    
+    padding-left: 900px;
+}
+#olduser{
+    background-color: lightblue;
+}
+

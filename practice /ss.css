@@ -1,0 +1,59 @@
+.navbar{
+    margin: 0px;
+    overflow: hidden;
+    background-color: grey;
+    justify-content: space-around;
+
+
+}
+.grid{
+    display: grid;
+    grid-template-rows: 100px,100px,100px,100px;
+    grid-template-columns: 100px,100px,100px,100px;
+
+}
+.griditem{
+    grid-column: 1/4;
+    grid-row: 1/4;
+
+    
+}
+.navbar ul{
+    background-color: hsl(0, 13%, 80%);
+    text-align:end;
+    justify-content: space-around;
+}
+.navbar a:hover{
+    background-color:rgb(22, 21, 21);
+    padding: 20px;
+    transition-duration: 5000ms;
+}
+.navbar li{
+    margin: 0px;
+    float: left;
+    display: block;
+    padding: 15px;
+    color: black;
+    text-align: center;
+    justify-content: space-around;
+
+    
+    
+}
+.navbar a{
+    color: rgb(255, 255, 255);
+}
+.flexbox{
+    display: flex;
+    align-content: center;
+    justify-content: space-evenly;
+}
+.box{
+    background-color: blue;
+    width: 150px;
+    height: 150px;
+    text-align: center;
+    border-radius: 20px;
+    font-size: 8em;
+
+}

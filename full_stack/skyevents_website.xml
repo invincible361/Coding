@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="skyevents_stylesheet.xsl"?>
+<website xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <title>SkyEvents</title>
+    <stylesheet>skyevents_stylesheet.xsl</stylesheet>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <h2 class="eventmgmt">
+          <a href="homepage.html">SkyEvents</a>
+        </h2>
+        <ul class="all-links">
+          <li><a href="homepage.html">Home</a></li>
+          <li>
+            <services>
+              <a href="corporateevents.html">Services</a>
+              <submenu>
+                <item><a href="services.html">Corporate Event</a></item>
+                <item><a href="personalised.html">Personalised Event</a></item>
+              </submenu>
+            </services>
+          </li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
+    </header>
+    <section id="home">
+      <div class="content">
+        <div class="text">
+          <h1>SKYEVENTS PRODUCTION</h1>
+          <p>
+            SkyEvents and Productions is backed with founder Aditya Jains decades of experience in the corporate world and creative flare in managing events which are known to be creating memorable moments for our clients. With a strong network of artists and experts in various fields of art, music, culture, sports, and business management, we are one of the promising event management companies in Bengaluru.
+          </p>
+        </div>
+        <button href="services.html">OUR SERVICES</button>
+      </div>
+    </section>
+    <section id="services">
+      <h2>Our Services</h2>
+      <p>
+        We offer a wide range of event management services to make it a memorable experience for you. At SkyEvents, we believe in a client-first approach and take care of the entire spectrum of activities involved in organizing memorable events for you and your guests.
+      </p>
+      <carousel>
+        <slide>
+          <img src="Screenshot 2024-01-12 at 2.10.32 PM.png" alt="Chania"/>
+          <caption>
+            <h3>Los Angeles</h3>
+            <p>LA is always so much fun!</p>
+          </caption>
+        </slide>
+        <slide>
+          <img src="Screenshot 2024-01-12 at 2.12.00 PM.png" alt="Chicago"/>
+          <caption>
+            <h3>Chicago</h3>
+            <p>Thank you, Chicago!</p>
+          </caption>
+        </slide>
+        <slide>
+          <img src="Screenshot 2024-01-12 at 2.13.34 PM.png" alt="New York"/>
+          <caption>
+            <h3>New York</h3>
+            <p>We love the Big Apple!</p>
+          </caption>
+        </slide>
+      </carousel>
+    </section>
+  </body>
+</website>

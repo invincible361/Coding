@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup - Agenda Management System</title>
+    <link rel="stylesheet" href="signup_css.css">
+</head>
+<body>
+
+    <form id="signup-form" action="signup_php.php" method="post">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+
+        <label for="confirm-password">Confirm Password:</label>
+        <input type="password" id="confirm-password" name="confirm-password" required>
+
+        <button type="submit" onclick="signup()">Signup</button>
+        
+    </form>
+
+    <script>
+        function signup() {
+            var username = document.getElementById('username').value;
+            var password = document.getElementById('password').value;
+            var confirmPassword = document.getElementById('confirm-password').value;
+
+            // Check if passwords match
+            if (password !== confirmPassword) {
+                alert("Passwords do not match. Please try again.");
+                return;
+            }
+
+            // Replace this with actual user registration logic
+            // For simplicity, assume a successful signup redirects to the login page
+            alert("Signup successful. You can now login.");
+            window.location.href = "login.html";
+        }
+    </script>
+
+</body>
+</html>

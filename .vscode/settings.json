@@ -1,0 +1,15 @@
+{
+    "C_Cpp.errorSquiggles": "disabled",
+    "files.associations": {
+        "BIGGEST.C": "cpp",
+        "iostream": "cpp",
+        "__bit_reference": "cpp",
+        "ostream": "cpp",
+        "string": "cpp",
+        "__split_buffer": "cpp",
+        "array": "cpp",
+        "string_view": "cpp",
+        "vector": "cpp"
+    },
+    "livePreview.defaultPreviewPath": "/html/INVINCIBLE361.html"
+}

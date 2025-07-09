@@ -1,0 +1,15 @@
+import random
+
+prices = [random.randint(50, 150) for _ in range(10)]
+print("Prices over 10 days:", prices)
+
+def percentage_increase(prev_price, curr_price):
+    if prev_price == 0:  
+        return 0
+    return ((curr_price - prev_price) / prev_price) * 100
+
+increasing_days = {day for day in range(1, len(prices)) if prices[day] > prices[day - 1]}
+print("Days with increasing prices:", increasing_days)
+
+percentage_returns = {day: percentage_increase(prices[day - 1], prices[day]) for day in increasing_days}
+print("Percentage returns on increasing days:", percentage_returns)

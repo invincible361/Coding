@@ -1,0 +1,245 @@
+import yfinance as yf
+import datetime as dt
+
+users_list = []
+dp_ids_list = []
+user_holdings = {}
+log = []
+logged_in_users = []
+
+stock_prices = {}  # Initialize an empty dictionary for stock prices
+
+# Function to fetch stock prices from Yahoo Finance
+def fetch_stock_prices():
+    global stock_prices
+    tickers = ["RELIANCE.NS", "ADANI.NS", "ICICIBANK.NS"]
+    stock_data = yf.download(tickers, period="1d", interval="1m")
+    
+    stock_prices = {ticker: stock_data['Close'][ticker].iloc[-1] for ticker in tickers}
+    print("Updated stock prices:")
+    for stock, price in stock_prices.items():
+        print(f"{stock}: ${price:.2f}")
+
+# Function to capture the login time
+def loginactivity():
+    time = dt.datetime.now().strftime('%H:%M:%S')
+    return time
+
+# Function to add holdings for a user
+def add_holdings(user, stock, quantity):
+    holdings = user_holdings.get(user, [])
+    stock_found = False
+    for i, (s, q) in enumerate(holdings):
+        if s == stock:
+            holdings[i] = (stock, q + quantity)
+            stock_found = True
+            break
+    if not stock_found:
+        holdings.append((stock, quantity))
+    user_holdings[user] = holdings
+
+    print(f"Holdings for {user}:")
+    for holding in user_holdings[user]:
+        print(f"Stock: {holding[0]}, Quantity: {holding[1]}")
+
+# Function to register new users
+def register_user(users_list, dp_ids_list, user_holdings):
+    name = input("Enter your name: ").upper()
+    dp_id = input("Enter your DP id: ").upper()
+    if name and dp_id:
+        if name not in users_list:
+            users_list.append(name)
+            dp_ids_list.append(dp_id)
+            user_holdings[name] = []
+            time = loginactivity()
+            l = (name, dp_id, time)
+            log.append(l)
+            print(log)
+            print("User registered successfully.")
+        else:
+            print("User already exists.")
+    else:
+        print("Please enter both name and DP id.")
+
+# Function to log in users
+def login_user(users_list, dp_ids_list, logged_in_users):
+    name = input("Enter your name: ").upper()
+    dp_id = input("Enter your DP id: ").upper()
+    if name in users_list and dp_id in dp_ids_list:
+        if name not in logged_in_users:
+            logged_in_users.append(name)
+        print("Authorized successfully")
+        time = loginactivity()
+        l = (name, dp_id, time)
+        log.append(l)
+        print(log)
+        return name
+    else:
+        print("Invalid credentials. Please check your name and DP ID.")
+        return None
+
+# Function to purchase stocks for a logged-in user
+def purchase_stocks(current_user):
+    fetch_stock_prices()  # Fetch the latest stock prices
+
+    print("List of companies in stock exchange:")
+    for stock, price in stock_prices.items():
+        print(f"{stock}: ${price:.2f}")
+    
+    company = input("Select company to invest in (e.g., RELIANCE.NS): ").upper()
+    
+    if company in stock_prices:
+        while True:
+            try:
+                quantity = int(input("Enter number of shares you want: "))
+                if quantity > 0:
+                    break
+                else:
+                    print("The number of shares must be greater than zero. Please try again.")
+            except ValueError:
+                print("Invalid input. Please enter a valid number.")
+        
+        total = stock_prices[company] * quantity
+        add_holdings(current_user, company, quantity)
+        print(f'Invested in {quantity} shares of {company}. Total amount: ${total:.2f}')
+        time = loginactivity()
+        l = (time)
+        log.append(l)
+        print(log)
+    else:
+        print("Invalid company selected. Try again.")
+
+# Function to view the holdings of the current user
+def view_holdings(current_user):
+    if current_user in user_holdings and user_holdings[current_user]:
+        print(f"Holdings for {current_user}:")
+        for holding in user_holdings[current_user]:
+            print(f"Stock: {holding[0]}, Quantity: {holding[1]}")
+    else:
+        print("No holdings found for this user.")
+
+# Function to display logged-in users
+def display_logged_in_users():
+    if logged_in_users:
+        print("List of Logged-In Users:")
+        for user in logged_in_users:
+            print(user)
+        print(len(logged_in_users))
+    else:
+        print("No users are currently logged in.")
+
+# Function to remove a user from the system
+def remove_user(users_list, dp_ids_list, user_holdings, logged_in_users):
+    if users_list:
+        user_to_remove = input("Select a user to remove: ").upper()
+        if user_to_remove in users_list:
+            index = users_list.index(user_to_remove)
+            users_list.pop(index)
+            dp_ids_list.pop(index)
+            user_holdings.pop(user_to_remove, None)
+            if user_to_remove in logged_in_users:
+                logged_in_users.remove(user_to_remove)
+            print(f"User {user_to_remove} removed successfully.")
+        else:
+            print("User not found.")
+    else:
+        print("No users available to remove.")
+
+# Function to update user information
+def update_user(users_list, dp_ids_list, user_holdings, logged_in_users):
+    if users_list:
+        user_to_update = input("Select a user to update: ").upper()
+        if user_to_update in users_list:
+            new_name = input("Enter the new name: ").upper()
+            new_dp_id = input("Enter the new DP id: ").upper()
+            if new_name and new_dp_id:
+                index = users_list.index(user_to_update)
+                users_list[index] = new_name
+                dp_ids_list[index] = new_dp_id
+                user_holdings[new_name] = user_holdings.pop(user_to_update)
+                if user_to_update in logged_in_users:
+                    logged_in_users[logged_in_users.index(user_to_update)] = new_name
+                print("User information updated successfully.")
+            else:
+                print("Please enter both new name and DP id.")
+        else:
+            print("User not found.")
+    else:
+        print("No users available to update.")
+
+# Function to invert dictionary keys and values
+def invert_dictionary(d):
+    return {v: k for k, v in d.items()}
+
+# Function to merge multiple dictionaries into one
+def merge_dictionaries(*dicts):
+    result = {}
+    for d in dicts:
+        result.update(d)
+    return result
+
+# Function to filter elements based on a condition
+def filter_elements(d, condition):
+    return {k: v for k, v in d.items() if condition(k, v)}
+
+# Function to create an index for a collection
+def create_index(collection):
+    return {item: index for index, item in enumerate(collection)}
+
+# Function to find the stock with the maximum and minimum price
+def find_max_min(d):
+    max_key = max(d, key=d.get)
+    min_key = min(d, key=d.get)
+    return max_key, min_key
+
+# Function to replace values in a list using a mapping
+def replace_values(lst, mapping):
+    return [mapping.get(item, item) for item in lst]
+
+# Main function to run the application
+def main():
+    current_user = None  # Initialize the current user variable
+
+    while True:
+        print("\nMenu:")
+        print("1. Register New User")
+        print("2. Login")
+        print("3. Purchase Stocks")
+        print("4. See Your Holdings")
+        print("5. Display Logged-In Users")
+        print("6. Remove a User")
+        print("7. Update User Information")
+        print("8. Exit")
+
+        choice = input("Select an option: ")
+
+        if choice == "1":
+            register_user(users_list, dp_ids_list, user_holdings)
+        elif choice == "2":
+            current_user = login_user(users_list, dp_ids_list, logged_in_users)
+            if current_user:
+                print(f"Welcome, {current_user}!")
+        elif choice == "3":
+            if current_user:
+                purchase_stocks(current_user)
+            else:
+                print("Please log in first.")
+        elif choice == "4":
+            if current_user:
+                view_holdings(current_user)
+            else:
+                print("Please log in first.")
+        elif choice == "5":
+            display_logged_in_users()
+        elif choice == "6":
+            remove_user(users_list, dp_ids_list, user_holdings, logged_in_users)
+        elif choice == "7":
+            update_user(users_list, dp_ids_list, user_holdings, logged_in_users)
+        elif choice == "8":
+            print("Thank you for choosing us.")
+            break
+        else:
+            print("Invalid option. Please try again.")
+
+if __name__ == "__main__":
+    main()
